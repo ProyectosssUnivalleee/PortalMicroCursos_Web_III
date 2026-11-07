@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Archivos de compilacion
+[Bb]in/
+[Oo]bj/
+
+# Archivos de base de datos
+*.mdf
+*.ldf
+*.bak
