@@ -11,9 +11,14 @@
     </p>
 
     <div class="portal-hero-acciones">
+        <a class="btn portal-btn"
+           asp-controller="Cursos" asp-action="Index">
+            Explorar cursos &rarr;
+        </a>
+
         @if (User.Identity?.IsAuthenticated != true)
         {
-            <a class="btn portal-btn"
+            <a class="btn portal-btn-claro"
                asp-area="Identity" asp-page="/Account/Register">
                 Crear mi cuenta
             </a>

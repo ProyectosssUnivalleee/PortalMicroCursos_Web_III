@@ -1,0 +1,53 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Proyecto_Segundo_Parcial.Data;
+using Proyecto_Segundo_Parcial.Models;
+
+namespace Proyecto_Segundo_Parcial.Controllers
+{
+    // Catálogo público: no requiere iniciar sesión.
+    public class CursosController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public CursosController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(string? buscar, string? nivel)
+        {
+            // Solo se muestran los cursos publicads
+            var consulta = _context.Cursos
+                .Where(c => c.Publicado);
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                buscar = buscar.Trim();
+                consulta = consulta.Where(c => c.Titulo.Contains(buscar));
+            }
+
+            if (!string.IsNullOrWhiteSpace(nivel))
+            {
+                consulta = consulta.Where(c => c.Nivel == nivel);
+            }
+
+            var cursos = consulta
+                .OrderBy(c => c.Titulo)
+                .Select(c => new CursoTarjetaViewModel
+                {
+                    Id = c.Id,
+                    Titulo = c.Titulo,
+                    Descripcion = c.Descripcion,
+                    Nivel = c.Nivel,
+                    DuracionMinutos = c.DuracionMinutos,
+                    TotalLecciones = c.Lecciones.Count
+                })
+                .ToList();
+
+            ViewBag.Buscar = buscar;
+            ViewBag.Nivel = nivel;
+
+            return View(cursos);
+        }
+    }
+}

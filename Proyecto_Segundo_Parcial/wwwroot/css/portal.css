@@ -287,3 +287,113 @@ body.portal-body {
     color: #626d77;
     margin: 0;
 }
+
+/* Catálogo */
+.catalogo-cabecera h1 {
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -.7px;
+    margin-bottom: 6px;
+}
+
+.catalogo-cabecera p {
+    color: #626d77;
+}
+
+.catalogo-filtros {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 16px;
+    max-width: 520px;
+}
+
+.catalogo-filtros .form-control {
+    flex: 1;
+    border-radius: 9px;
+}
+
+.catalogo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.catalogo-pills .pill {
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid #d5d9de;
+    background: #fff;
+    color: var(--p-grafito);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.catalogo-pills .pill:hover {
+    border-color: var(--p-guindo);
+    color: var(--p-guindo);
+}
+
+.catalogo-pills .pill.activa {
+    background: var(--p-guindo);
+    border-color: var(--p-guindo);
+    color: #fff;
+}
+
+.catalogo-grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.curso-tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--p-perla);
+    border-top: 4px solid var(--p-guindo);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 5px 18px #25293304;
+}
+
+.curso-tarjeta-nivel {
+    align-self: flex-start;
+    background: #800d3b14;
+    color: var(--p-guindo);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.curso-tarjeta h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.curso-tarjeta p {
+    color: #626d77;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.curso-tarjeta-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--p-acero);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.catalogo-vacio {
+    background: #fff;
+    border: 1px dashed #d5d9de;
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+    color: #626d77;
+}

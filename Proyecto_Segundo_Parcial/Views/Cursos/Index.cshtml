@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.CursoTarjetaViewModel>
+
+@{
+    ViewData["Title"] = "Catálogo de cursos";
+
+    string nivelActual = ViewBag.Nivel as string ?? "";
+    string buscarActual = ViewBag.Buscar as string ?? "";
+    string[] niveles = { "Básico", "Intermedio", "Avanzado" };
+}
+
+<div class="catalogo-cabecera">
+    <h1>Catálogo de microcursos</h1>
+    <p>Descubre nuestros cursos disponibles.</p>
+</div>
+
+<form method="get" asp-action="Index" class="catalogo-filtros">
+    <input type="hidden" name="nivel" value="@nivelActual" />
+    <input type="text"
+           name="buscar"
+           value="@buscarActual"
+           class="form-control"
+           placeholder="Buscar microcurso..." />
+    <button type="submit" class="btn portal-btn">Buscar</button>
+</form>
+
+<div class="catalogo-pills">
+    <a asp-action="Index"
+       asp-route-buscar="@buscarActual"
+       class="pill @(nivelActual == "" ? "activa" : "")">Todos</a>
+
+    @foreach (var n in niveles)
+    {
+        <a asp-action="Index"
+           asp-route-buscar="@buscarActual"
+           asp-route-nivel="@n"
+           class="pill @(n == nivelActual ? "activa" : "")">@n</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="catalogo-vacio">
+        <p>No hay cursos disponibles con esos criterios.</p>
+    </div>
+}
+else
+{
+    <div class="catalogo-grilla">
+        @foreach (var curso in Model)
+        {
+            <article class="curso-tarjeta">
+                <span class="curso-tarjeta-nivel">@curso.Nivel</span>
+                <h2>@curso.Titulo</h2>
+                <p>@curso.Resumen</p>
+
+                <div class="curso-tarjeta-datos">
+                    <span>@curso.TotalLecciones lecciones</span>
+                    <span>@curso.DuracionTexto</span>
+                </div>
+
+            </article>
+        }
+    </div>
+}
