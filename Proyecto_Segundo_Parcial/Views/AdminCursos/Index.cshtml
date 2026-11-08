@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.Curso>
+
+@{
+    ViewData["Title"] = "Administrar cursos";
+}
+
+<h1>Administrar cursos</h1>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">
+    Crear curso
+</a>
+
+@if (!Model.Any())
+{
+    <p>Todavía no hay cursos registrados.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Nivel</th>
+                <th>Duración</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var curso in Model)
+            {
+                <tr>
+                    <td>@curso.Titulo</td>
+                    <td>@curso.Nivel</td>
+                    <td>@curso.DuracionMinutos minutos</td>
+                    <td>
+                        @(curso.Publicado ? "Publicado" : "No publicado")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Admin" asp-action="Index">
+    Volver al panel
+</a>
