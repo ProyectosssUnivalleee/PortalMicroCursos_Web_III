@@ -1,52 +1,98 @@
 ﻿@model Proyecto_Segundo_Parcial.Models.PanelAdminViewModel
 
 @{
-    ViewData["Title"] = "Administración";
+    ViewData["Title"] = "Resumen";
 }
 
 <h1>Panel de administración</h1>
-<p class="text-muted">Resumen del portal de microcursos.</p>
 
-<div class="row g-3">
-    <div class="col-sm-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6">Total de cursos</h2>
-                <p class="display-6 mb-0">@Model.TotalCursos</p>
-            </div>
-        </div>
-    </div>
+<p class="admin-intro">
+    Organiza tus cursos, prepara las lecciones y consulta las inscripciones.
+</p>
 
-    <div class="col-sm-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6">Cursos publicados</h2>
-                <p class="display-6 text-success mb-0">
-                    @Model.CursosPublicados
-                </p>
-            </div>
-        </div>
-    </div>
+<div class="admin-stats">
 
-    <div class="col-sm-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6">Cursos no publicados</h2>
-                <p class="display-6 mb-0">
-                    @Model.CursosNoPublicados
-                </p>
-            </div>
-        </div>
-    </div>
+    <article class="admin-stat">
+        <div class="admin-stat-top">
+            <h2>Total de cursos</h2>
 
-    <div class="col-sm-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6">Total de inscripciones</h2>
-                <p class="display-6 text-primary mb-0">
-                    @Model.TotalInscripciones
-                </p>
-            </div>
+            <span class="admin-stat-icon">
+                <svg class="admin-icon" aria-hidden="true">
+                    <use href="#icon-cursos"></use>
+                </svg>
+            </span>
         </div>
-    </div>
+
+        <p class="admin-stat-number">@Model.TotalCursos</p>
+        <small>Cursos registrados en el portal</small>
+    </article>
+
+    <article class="admin-stat">
+        <div class="admin-stat-top">
+            <h2>Publicados</h2>
+
+            <span class="admin-stat-icon">
+                <svg class="admin-icon" aria-hidden="true">
+                    <use href="#icon-cursos"></use>
+                </svg>
+            </span>
+        </div>
+
+        <p class="admin-stat-number">@Model.CursosPublicados</p>
+        <small>Visibles en el catálogo público</small>
+    </article>
+
+    <article class="admin-stat">
+        <div class="admin-stat-top">
+            <h2>No publicados</h2>
+
+            <span class="admin-stat-icon">
+                <svg class="admin-icon" aria-hidden="true">
+                    <use href="#icon-lecciones"></use>
+                </svg>
+            </span>
+        </div>
+
+        <p class="admin-stat-number">@Model.CursosNoPublicados</p>
+        <small>Fuera del catálogo público</small>
+    </article>
+
+    <article class="admin-stat">
+        <div class="admin-stat-top">
+            <h2>Inscripciones</h2>
+
+            <span class="admin-stat-icon">
+                <svg class="admin-icon" aria-hidden="true">
+                    <use href="#icon-inscritos"></use>
+                </svg>
+            </span>
+        </div>
+
+        <p class="admin-stat-number">@Model.TotalInscripciones</p>
+        <small>Inscripciones registradas</small>
+    </article>
+
 </div>
+
+<section class="admin-welcome">
+    <h2>Tu próximo curso comienza aquí</h2>
+
+    <p>
+        Crea un microcurso, agrega sus lecciones y publícalo
+        cuando su contenido esté listo.
+    </p>
+
+    <div class="admin-shortcuts">
+        <a asp-controller="AdminCursos"
+           asp-action="Crear"
+           class="btn btn-primary">
+            Crear curso
+        </a>
+
+        <a asp-controller="AdminCursos"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Administrar cursos
+        </a>
+    </div>
+</section>

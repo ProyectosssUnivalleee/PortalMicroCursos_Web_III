@@ -32,7 +32,22 @@ else
                 <tr>
                     <td>@curso.Titulo</td>
                     <td>@curso.Nivel</td>
-                    <td>@curso.DuracionMinutos minutos</td>
+                    <td>
+                        @{
+                            int horas = curso.DuracionMinutos / 60;
+                            int minutos = curso.DuracionMinutos % 60;
+                        }
+
+                        @if (horas > 0)
+                        {
+                            <span>@horas h</span>
+                        }
+
+                        @if (minutos > 0)
+                        {
+                            <span>@minutos min</span>
+                        }
+                    </td>
                     <td>
                         @(curso.Publicado ? "Publicado" : "No publicado")
                     </td>
@@ -72,13 +87,15 @@ else
                            class="btn btn-outline-primary btn-sm">
                             Ver inscritos
                         </a>
+
+                        <a asp-action="Detalles"
+                           asp-route-id="@curso.Id"
+                           class="btn btn-outline-primary btn-sm">
+                            Ver ficha
+                        </a>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
 }
-
-<a asp-controller="Admin" asp-action="Index">
-    Volver al panel
-</a>

@@ -145,5 +145,22 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
             return RedirectToAction("Index");
         }
+
+        // ficha del curso
+        [HttpGet]
+        public IActionResult Detalles(int id)
+        {
+            var curso = _context.Cursos.Find(id);
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.TotalLecciones = _context.Lecciones
+                .Count(l => l.CursoId == id);
+
+            return View(curso);
+        }
     }
 }

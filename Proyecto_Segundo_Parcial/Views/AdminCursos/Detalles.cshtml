@@ -1,0 +1,74 @@
+﻿@model Proyecto_Segundo_Parcial.Models.Curso
+
+@{
+    ViewData["Title"] = "Ficha del curso";
+
+    int horas = Model.DuracionMinutos / 60;
+    int minutos = Model.DuracionMinutos % 60;
+}
+
+<div class="curso-ficha">
+    <div class="curso-ficha-cabecera">
+        <span class="curso-ficha-etiqueta">Ficha del curso</span>
+
+        <span class="curso-estado">
+            @(Model.Publicado ? "Publicado" : "No publicado")
+        </span>
+    </div>
+
+    <h1>@Model.Titulo</h1>
+
+    <div class="curso-ficha-datos">
+        <div>
+            <span class="curso-dato-label">Nivel</span>
+            <strong>@Model.Nivel</strong>
+        </div>
+
+        <div>
+            <span class="curso-dato-label">Duración estimada</span>
+            <strong>
+                @if (horas > 0)
+                {
+                    <span>@horas h</span>
+                }
+
+                @if (minutos > 0)
+                {
+                    <span>@minutos min</span>
+                }
+            </strong>
+        </div>
+
+        <div>
+            <span class="curso-dato-label">Lecciones</span>
+            <strong>@ViewBag.TotalLecciones</strong>
+        </div>
+    </div>
+
+    <section class="curso-ficha-descripcion">
+        <h2>Acerca de este curso</h2>
+        <p>@Model.Descripcion</p>
+    </section>
+
+    <div class="admin-shortcuts">
+        <a asp-action="Editar"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Editar curso
+        </a>
+
+        <a asp-controller="AdminLecciones"
+           asp-action="Index"
+           asp-route-cursoId="@Model.Id"
+           class="btn btn-secondary">
+            Ver lecciones
+        </a>
+
+        <a asp-controller="AdminInscripciones"
+           asp-action="Index"
+           asp-route-cursoId="@Model.Id"
+           class="btn btn-outline-primary">
+            Ver inscritos
+        </a>
+    </div>
+</div>

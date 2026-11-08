@@ -1,55 +1,184 @@
 ﻿@{
-    Layout = "/Views/Shared/_Layout.cshtml";
+    Layout = null;
+
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+    var tipo = Context.Request.Query["tipo"].ToString();
+
+    bool resumenActivo = controlador == "Admin" && accion == "Index";
+
+    bool cursosActivo = controlador == "AdminCursos";
+
+    bool leccionesActivo = controlador == "AdminLecciones" ||
+        (controlador == "Admin" && tipo == "lecciones");
+
+    bool inscritosActivo = controlador == "AdminInscripciones" ||
+        (controlador == "Admin" && tipo == "inscritos");
 }
 
-<div class="row g-4">
-    <aside class="col-md-3">
-        <div class="card">
-            <div class="card-header">
-                <strong>Administración</strong>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] · Portal de Microcursos</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body class="admin-page">
+
+    <!-- Iconos reutilizables -->
+    <svg class="admin-icons"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+        <symbol id="icon-resumen" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+        </symbol>
+
+        <symbol id="icon-cursos" viewBox="0 0 24 24">
+            <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1
+            3-2 7-2 10-1V4c-3-1-7-1-10 1Z" />
+            <path d="M12 5v15" />
+        </symbol>
+
+        <symbol id="icon-lecciones" viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+        </symbol>
+
+        <symbol id="icon-inscritos" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 21v-2a6 6 0 0 1 12 0v2" />
+            <path d="M16 5a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-4-5.65" />
+        </symbol>
+
+        <symbol id="icon-salir" viewBox="0 0 24 24">
+            <path d="M10 5H4v14h6M14 8l4 4-4 4M8 12h10" />
+        </symbol>
+    </svg>
+
+    <div class="admin-shell">
+
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <div class="admin-brand-mark">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-cursos"></use>
+                    </svg>
+                </div>
+
+                <div>
+                    <strong>Microcursos</strong>
+                    <small>Portal académico · Univalle</small>
+                </div>
             </div>
 
-            <nav class="list-group list-group-flush">
-                <a asp-controller="Admin"
+            <p class="admin-menu-title">Gestión del portal</p>
+
+            <nav class="admin-nav" aria-label="Administración">
+                <a asp-area=""
+                   asp-controller="Admin"
                    asp-action="Index"
-                   class="list-group-item list-group-item-action">
+                   class="@(resumenActivo ? "active" : "")">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-resumen"></use>
+                    </svg>
                     Resumen
                 </a>
 
-                <a asp-controller="AdminCursos"
+                <a asp-area=""
+                   asp-controller="AdminCursos"
                    asp-action="Index"
-                   class="list-group-item list-group-item-action">
+                   class="@(cursosActivo ? "active" : "")">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-cursos"></use>
+                    </svg>
                     Cursos
                 </a>
 
-                <a asp-controller="Admin"
+                <a asp-area=""
+                   asp-controller="Admin"
                    asp-action="SeleccionarCurso"
                    asp-route-tipo="lecciones"
-                   class="list-group-item list-group-item-action">
+                   class="@(leccionesActivo ? "active" : "")">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-lecciones"></use>
+                    </svg>
                     Lecciones
                 </a>
 
-                <a asp-controller="Admin"
+                <a asp-area=""
+                   asp-controller="Admin"
                    asp-action="SeleccionarCurso"
                    asp-route-tipo="inscritos"
-                   class="list-group-item list-group-item-action">
+                   class="@(inscritosActivo ? "active" : "")">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-inscritos"></use>
+                    </svg>
                     Inscritos
                 </a>
+            </nav>
+
+            <div class="admin-exit">
                 <a asp-area=""
                    asp-controller="Home"
-                   asp-action="Index"
-                   class="list-group-item list-group-item-action">
+                   asp-action="Index">
+                    <svg class="admin-icon" aria-hidden="true">
+                        <use href="#icon-salir"></use>
+                    </svg>
                     Volver al catálogo
                 </a>
-            </nav>
+            </div>
+        </aside>
+
+        <div class="admin-workspace">
+            <header class="admin-topbar">
+                <div>
+                    <span class="admin-topbar-label">
+                        Portal de microcursos
+                    </span>
+                    <span class="admin-topbar-title">
+                        @ViewData["Title"]
+                    </span>
+                </div>
+
+                <div class="admin-account">
+                    <div class="admin-account-info">
+                        <strong>Administrador</strong>
+                        <small>@User.Identity?.Name</small>
+                    </div>
+
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Content("~/")"
+                          method="post">
+                        <button type="submit"
+                                class="btn btn-outline-primary btn-sm">
+                            Cerrar sesión
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
         </div>
-    </aside>
+    </div>
 
-    <main class="col-md-9">
-        @RenderBody()
-    </main>
-</div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-@section Scripts {
     @await RenderSectionAsync("Scripts", required: false)
-}
+</body>
+</html>
