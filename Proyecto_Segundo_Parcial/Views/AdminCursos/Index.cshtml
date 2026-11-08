@@ -23,6 +23,7 @@ else
                 <th>Nivel</th>
                 <th>Duración</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -34,6 +35,13 @@ else
                     <td>@curso.DuracionMinutos minutos</td>
                     <td>
                         @(curso.Publicado ? "Publicado" : "No publicado")
+                    </td>
+                    <td>
+                        <a asp-action="Editar"
+                           asp-route-id="@curso.Id"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
                     </td>
                 </tr>
             }

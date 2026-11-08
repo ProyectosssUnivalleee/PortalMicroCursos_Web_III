@@ -47,5 +47,52 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
             return RedirectToAction("Index");
         }
+
+
+        [HttpGet]
+        public IActionResult Editar(int id)
+        {
+            var curso = _context.Cursos.Find(id);
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            return View(curso);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Editar(
+            int id,
+            [Bind("Id,Titulo,Descripcion,Nivel,DuracionMinutos")] Curso curso)
+        {
+            if (id != curso.Id)
+            {
+                return BadRequest();
+            }
+
+            var cursoGuardado = _context.Cursos.Find(id);
+
+            if (cursoGuardado == null)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(curso);
+            }
+
+            cursoGuardado.Titulo = curso.Titulo;
+            cursoGuardado.Descripcion = curso.Descripcion;
+            cursoGuardado.Nivel = curso.Nivel;
+            cursoGuardado.DuracionMinutos = curso.DuracionMinutos;
+
+            _context.SaveChanges();
+
+            return RedirectToAction("Index");
+        }
     }
 }
