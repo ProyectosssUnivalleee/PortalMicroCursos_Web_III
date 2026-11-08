@@ -48,6 +48,7 @@ namespace Proyecto_Segundo_Parcial.Controllers
             return RedirectToAction("Index");
         }
 
+        // editar un curso
 
         [HttpGet]
         public IActionResult Editar(int id)
@@ -90,6 +91,56 @@ namespace Proyecto_Segundo_Parcial.Controllers
             cursoGuardado.Nivel = curso.Nivel;
             cursoGuardado.DuracionMinutos = curso.DuracionMinutos;
 
+            _context.SaveChanges();
+
+            return RedirectToAction("Index");
+        }
+
+        // publicar un curso
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CambiarPublicacion(int id)
+        {
+            var curso = _context.Cursos.Find(id);
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            curso.Publicado = !curso.Publicado;
+
+            _context.SaveChanges();
+
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public IActionResult Eliminar(int id)
+        {
+            var curso = _context.Cursos.Find(id);
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            return View(curso);
+        }
+
+        [HttpPost]
+        [ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarConfirmado(int id)
+        {
+            var curso = _context.Cursos.Find(id);
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            _context.Cursos.Remove(curso);
             _context.SaveChanges();
 
             return RedirectToAction("Index");

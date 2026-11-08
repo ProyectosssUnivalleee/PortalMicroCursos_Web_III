@@ -42,6 +42,22 @@ else
                            class="btn btn-warning btn-sm">
                             Editar
                         </a>
+
+                        <form asp-action="CambiarPublicacion"
+                              asp-route-id="@curso.Id"
+                              method="post"
+                              class="d-inline">
+                            <button type="submit"
+                                    class="btn btn-secondary btn-sm">
+                                @(curso.Publicado ? "Despublicar" : "Publicar")
+                            </button>
+                        </form>
+
+                        <a asp-action="Eliminar"
+                           asp-route-id="@curso.Id"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
                     </td>
                 </tr>
             }

@@ -1,0 +1,26 @@
+﻿@model Proyecto_Segundo_Parcial.Models.Curso
+
+@{
+    ViewData["Title"] = "Eliminar curso";
+}
+
+<h1>Eliminar curso</h1>
+
+<p>
+    ¿Deseas eliminar el curso <strong>@Model.Titulo</strong>?
+</p>
+
+<div class="alert alert-warning">
+    También se eliminarán sus lecciones, inscripciones
+    y registros de progreso. Esta acción no se puede deshacer.
+</div>
+
+<form asp-action="Eliminar" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">
+        Confirmar eliminación
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
