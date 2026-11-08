@@ -178,5 +178,47 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
             return RedirectToAction("Index", new { cursoId = cursoId });
         }
+
+        // mover de posicion
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult GuardarOrden(int cursoId, int[] ids)
+        {
+            if (!_context.Cursos.Any(c => c.Id == cursoId))
+            {
+                return NotFound();
+            }
+
+            var lecciones = _context.Lecciones
+                .Where(l => l.CursoId == cursoId)
+                .ToList();
+
+            // Deben enviarse todas las lecciones, sin repetir ninguna.
+            if (ids == null ||
+                ids.Length != lecciones.Count ||
+                ids.Distinct().Count() != ids.Length)
+            {
+                return BadRequest();
+            }
+
+            // No aceptar lecciones de otros cursos.
+            foreach (int id in ids)
+            {
+                if (!lecciones.Any(l => l.Id == id))
+                {
+                    return BadRequest();
+                }
+            }
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var leccion = lecciones.First(l => l.Id == ids[i]);
+                leccion.Orden = i + 1;
+            }
+
+            _context.SaveChanges();
+
+            return RedirectToAction("Index", new { cursoId = cursoId });
+        }
     }
 }

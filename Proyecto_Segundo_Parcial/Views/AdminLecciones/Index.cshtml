@@ -18,39 +18,104 @@
 }
 else
 {
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Orden</th>
-                <th>Título</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var leccion in Model)
-            {
-                <tr>
-                    <td>@leccion.Orden</td>
-                    <td>@leccion.Titulo</td>
-                    <td>
-                        <a asp-action="Editar"
-                           asp-route-id="@leccion.Id"
-                           class="btn btn-warning btn-sm">
-                            Editar
-                        </a>
+    <p>Arrastra las filas para ordenarlas y pulsa Guardar orden.</p>
 
-                        <a asp-action="Eliminar"
-                           asp-route-id="@leccion.Id"
-                           class="btn btn-danger btn-sm">
-                            Eliminar
-                        </a>
-                    </td>
+    <form asp-action="GuardarOrden" method="post" id="formOrden">
+        <input type="hidden"
+               name="cursoId"
+               value="@ViewBag.CursoId" />
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Orden</th>
+                    <th>Título</th>
+                    <th>Acciones</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody id="listaLecciones">
+                @foreach (var leccion in Model)
+                {
+                    <tr draggable="true">
+                        <td>
+                            <span class="numero-orden">@leccion.Orden</span>
+                            <input type="hidden"
+                                   name="ids"
+                                   value="@leccion.Id" />
+                        </td>
+
+                        <td>@leccion.Titulo</td>
+
+                        <td>
+                            <a asp-action="Editar"
+                               asp-route-id="@leccion.Id"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Eliminar"
+                               asp-route-id="@leccion.Id"
+                               class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary mb-3">
+            Guardar orden
+        </button>
+    </form>
 }
 
 <a asp-controller="AdminCursos" asp-action="Index">
     Volver a los cursos
 </a>
+
+@section Scripts {
+    <script>
+        const lista = document.getElementById("listaLecciones");
+        let arrastrada = null;
+
+        if (lista) {
+            for (const fila of lista.rows) {
+
+                fila.ondragstart = function(evento) {
+                    arrastrada = fila;
+                    evento.dataTransfer.setData("text/plain", "");
+                };
+
+                fila.ondragover = function(evento) {
+                    evento.preventDefault();
+                };
+
+                fila.ondrop = function(evento) {
+                    evento.preventDefault();
+
+                    if (!arrastrada || arrastrada === fila) {
+                        return;
+                    }
+
+                    if (arrastrada.sectionRowIndex < fila.sectionRowIndex) {
+                        fila.after(arrastrada);
+                    } else {
+                        fila.before(arrastrada);
+                    }
+
+                    for (let i = 0; i < lista.rows.length; i++) {
+                        lista.rows[i].querySelector(".numero-orden")
+                            .textContent = i + 1;
+                    }
+
+                    arrastrada = null;
+                };
+
+                fila.ondragend = function() {
+                    arrastrada = null;
+                };
+            }
+        }
+    </script>
+}
