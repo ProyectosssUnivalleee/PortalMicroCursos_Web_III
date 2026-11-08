@@ -58,6 +58,13 @@ else
                            class="btn btn-danger btn-sm">
                             Eliminar
                         </a>
+
+                        <a asp-controller="AdminLecciones"
+                           asp-action="Index"
+                           asp-route-cursoId="@curso.Id"
+                           class="btn btn-info btn-sm">
+                            Lecciones
+                        </a>
                     </td>
                 </tr>
             }

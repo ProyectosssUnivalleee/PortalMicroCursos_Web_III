@@ -1,0 +1,41 @@
+﻿@model Proyecto_Segundo_Parcial.Models.LeccionFormularioViewModel
+
+@{
+    ViewData["Title"] = "Editar lección";
+}
+
+<h1>Editar lección</h1>
+
+<form asp-action="Editar" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CursoId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Contenido" class="form-label"></label>
+        <textarea asp-for="Contenido"
+                  class="form-control" rows="10"></textarea>
+        <span asp-validation-for="Contenido" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar cambios
+    </button>
+
+    <a asp-action="Index"
+       asp-route-cursoId="@Model.CursoId"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

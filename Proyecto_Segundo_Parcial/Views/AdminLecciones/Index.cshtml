@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.Leccion>
+
+@{
+    ViewData["Title"] = "Administrar lecciones";
+}
+
+<h1>Lecciones de @ViewBag.CursoTitulo</h1>
+
+<a asp-action="Crear"
+   asp-route-cursoId="@ViewBag.CursoId"
+   class="btn btn-primary mb-3">
+    Agregar lección
+</a>
+
+@if (!Model.Any())
+{
+    <p>Este curso todavía no tiene lecciones.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Orden</th>
+                <th>Título</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var leccion in Model)
+            {
+                <tr>
+                    <td>@leccion.Orden</td>
+                    <td>@leccion.Titulo</td>
+                    <td>
+                        <a asp-action="Editar"
+                           asp-route-id="@leccion.Id"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Eliminar"
+                           asp-route-id="@leccion.Id"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="AdminCursos" asp-action="Index">
+    Volver a los cursos
+</a>
