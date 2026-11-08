@@ -1,0 +1,289 @@
+﻿/* Estilos del sitio público (paleta Univalle: guindo, grafito y dorado) */
+:root {
+    --p-guindo: #800D3B;
+    --p-frambuesa: #BA2457;
+    --p-grafito: #252933;
+    --p-acero: #788590;
+    --p-fondo: #F8F7F5;
+    --p-perla: #E9ECEF;
+    --p-dorado: #C9A56B;
+}
+
+body.portal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-bottom: 0;
+    background: var(--p-fondo);
+    color: var(--p-grafito);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Barra de navegación */
+.portal-nav {
+    background: var(--p-guindo);
+    padding: .6rem 0;
+}
+
+.portal-nav a.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    color: #fff;
+    text-align: left;
+    word-break: normal;
+    white-space: nowrap;
+}
+
+.portal-nav a.navbar-brand strong {
+    font-size: 21px;
+    letter-spacing: 1.5px;
+}
+
+.portal-nav a.navbar-brand small {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: .85;
+}
+
+.portal-nav .nav-link {
+    color: #f3dde5;
+    font-weight: 500;
+    padding: .5rem 1rem;
+}
+
+.portal-nav .nav-link:hover,
+.portal-nav .nav-link:focus {
+    color: #fff;
+}
+
+.portal-nav .portal-nav-btn {
+    border: 1px solid #ffffffa6;
+    border-radius: 8px;
+    color: #fff;
+    margin-left: .5rem;
+    padding: .4rem 1rem;
+}
+
+.portal-nav .portal-nav-btn:hover {
+    background: #ffffff1f;
+}
+
+.portal-nav .navbar-toggler {
+    border-color: #ffffff40;
+}
+
+.portal-nav .btn-link.nav-link {
+    text-decoration: none;
+}
+
+/* Contenido y pie */
+.portal-main {
+    flex: 1 0 auto;
+}
+
+.portal-footer {
+    background: #fff;
+    border-top: 1px solid var(--p-perla);
+    color: var(--p-acero);
+    padding: 22px 0;
+    font-size: 14px;
+}
+
+.portal-footer a {
+    color: var(--p-guindo);
+}
+
+/* Botones */
+.btn.portal-btn {
+    background: var(--p-guindo);
+    border-color: var(--p-guindo);
+    color: #fff;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 11px 22px;
+}
+
+.btn.portal-btn:hover {
+    background: var(--p-frambuesa);
+    border-color: var(--p-frambuesa);
+    color: #fff;
+}
+
+.btn.portal-btn-claro {
+    background: #fff;
+    border: 1px solid var(--p-guindo);
+    color: var(--p-guindo);
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 11px 22px;
+}
+
+.btn.portal-btn-claro:hover {
+    background: #800d3b0d;
+    color: var(--p-guindo);
+}
+
+/* Portada */
+.portal-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #fff 0%, #fbf4f6 100%);
+    border: 1px solid var(--p-perla);
+    border-radius: 20px;
+    padding: clamp(32px, 6vw, 72px);
+    margin-top: 8px;
+    min-height: 340px;
+}
+
+/* Curva decorativa guindo */
+.portal-hero::after {
+    content: "";
+    position: absolute;
+    right: -140px;
+    bottom: -180px;
+    width: 640px;
+    height: 380px;
+    background: linear-gradient(135deg, var(--p-frambuesa), var(--p-guindo));
+    border-radius: 55% 45% 0 0 / 60% 70% 0 0;
+    transform: rotate(-14deg);
+}
+
+.portal-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.portal-hero-etiqueta {
+    display: inline-block;
+    background: #800d3b14;
+    color: var(--p-guindo);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.portal-hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 18px 0 12px;
+    max-width: 540px;
+    color: var(--p-grafito);
+}
+
+.portal-hero p {
+    max-width: 460px;
+    color: #626d77;
+    font-size: 18px;
+}
+
+.portal-hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+@media (max-width: 700px) {
+    .portal-hero::after {
+        opacity: .18;
+    }
+}
+
+/* Beneficios */
+.portal-beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.portal-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--p-perla);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 5px 18px #25293304;
+}
+
+.portal-beneficio strong {
+    display: block;
+    font-size: 15px;
+}
+
+.portal-beneficio span {
+    color: #626d77;
+    font-size: 13px;
+}
+
+.portal-beneficio-icono {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #800d3b0d;
+    color: var(--p-guindo);
+    flex-shrink: 0;
+}
+
+.portal-beneficio-icono svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.portal-seccion {
+    margin-top: 56px;
+}
+
+.portal-seccion h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.portal-pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.portal-paso {
+    background: #fff;
+    border: 1px solid var(--p-perla);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.portal-paso-numero {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #800d3b0d;
+    color: var(--p-guindo);
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.portal-paso h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.portal-paso p {
+    color: #626d77;
+    margin: 0;
+}

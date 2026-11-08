@@ -1,8 +1,82 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="portal-hero">
+    <span class="portal-hero-etiqueta">Portal de Microcursos</span>
+    <h1>Impulsa tu formación con microcursos</h1>
+    <p>
+        Accede a cursos cortos y gratuitos, avanza lección por lección
+        y mira tu progreso en cada uno.
+    </p>
+
+    <div class="portal-hero-acciones">
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="btn portal-btn"
+               asp-area="Identity" asp-page="/Account/Register">
+                Crear mi cuenta
+            </a>
+            <a class="btn portal-btn-claro"
+               asp-area="Identity" asp-page="/Account/Login">
+                Ya tengo cuenta
+            </a>
+        }
+    </div>
+</section>
+
+<section class="portal-beneficios">
+    <div class="portal-beneficio">
+        <div class="portal-beneficio-icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        </div>
+        <div>
+            <strong>Aprendizaje flexible</strong>
+            <span>A tu ritmo y desde donde estés.</span>
+        </div>
+    </div>
+
+    <div class="portal-beneficio">
+        <div class="portal-beneficio-icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+        </div>
+        <div>
+            <strong>Seguimiento de progreso</strong>
+            <span>Marca tus lecciones y mira cuánto avanzas.</span>
+        </div>
+    </div>
+
+    <div class="portal-beneficio">
+        <div class="portal-beneficio-icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" /><path d="m2 13 10 5 10-5M2 17.5 12 22l10-4.5" /></svg>
+        </div>
+        <div>
+            <strong>Cursos de distintos niveles</strong>
+            <span>Básico, intermedio y avanzado.</span>
+        </div>
+    </div>
+</section>
+
+<section class="portal-seccion" id="como-funciona">
+    <h2>¿Cómo funciona?</h2>
+
+    <div class="portal-pasos">
+        <div class="portal-paso">
+            <div class="portal-paso-numero">1</div>
+            <h3>Crea tu cuenta</h3>
+            <p>Regístrate con tu correo. Es gratis y toma menos de un minuto.</p>
+        </div>
+
+        <div class="portal-paso">
+            <div class="portal-paso-numero">2</div>
+            <h3>Elige un curso</h3>
+            <p>Revisa el catálogo y escoge el tema que quieres aprender.</p>
+        </div>
+
+        <div class="portal-paso">
+            <div class="portal-paso-numero">3</div>
+            <h3>Completa las lecciones</h3>
+            <p>Avanza lección por lección y marca las que ya terminaste.</p>
+        </div>
+    </div>
+</section>
