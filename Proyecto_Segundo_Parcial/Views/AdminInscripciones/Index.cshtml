@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.InscritoViewModel>
+
+@{
+    ViewData["Title"] = "Inscritos del curso";
+}
+
+<h1>Inscritos en @ViewBag.CursoTitulo</h1>
+
+<p>Total de inscritos: <strong>@Model.Count()</strong></p>
+
+@if (!Model.Any())
+{
+    <p>Este curso todavía no tiene inscritos.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Correo</th>
+                <th>Fecha de inscripción (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var inscrito in Model)
+            {
+                <tr>
+                    <td>@inscrito.Email</td>
+                    <td>
+                        @inscrito.FechaInscripcion.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="AdminCursos" asp-action="Index"
+   class="btn btn-secondary">
+    Volver a los cursos
+</a>

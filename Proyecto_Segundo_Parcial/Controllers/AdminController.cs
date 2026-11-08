@@ -29,5 +29,39 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
             return View(panel);
         }
+
+        [HttpGet]
+        public IActionResult SeleccionarCurso(string tipo, string? buscar)
+        {
+            if (tipo != "lecciones" && tipo != "inscritos")
+            {
+                return BadRequest();
+            }
+
+            var cursos = _context.Cursos.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                buscar = buscar.Trim();
+
+                cursos = cursos.Where(c => c.Titulo.Contains(buscar));
+            }
+
+            ViewBag.Tipo = tipo;
+            ViewBag.Buscar = buscar;
+
+            if (tipo == "lecciones")
+            {
+                ViewBag.Destino = "AdminLecciones";
+                ViewBag.Titulo = "Lecciones por curso";
+            }
+            else
+            {
+                ViewBag.Destino = "AdminInscripciones";
+                ViewBag.Titulo = "Inscritos por curso";
+            }
+
+            return View(cursos.OrderBy(c => c.Titulo).ToList());
+        }
     }
 }

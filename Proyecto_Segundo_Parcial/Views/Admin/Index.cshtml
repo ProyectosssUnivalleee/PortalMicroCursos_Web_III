@@ -5,14 +5,48 @@
 }
 
 <h1>Panel de administración</h1>
+<p class="text-muted">Resumen del portal de microcursos.</p>
 
-<p>Total de cursos: @Model.TotalCursos</p>
-<p>Cursos publicados: @Model.CursosPublicados</p>
-<p>Cursos no publicados: @Model.CursosNoPublicados</p>
-<p>Total de inscripciones: @Model.TotalInscripciones</p>
+<div class="row g-3">
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6">Total de cursos</h2>
+                <p class="display-6 mb-0">@Model.TotalCursos</p>
+            </div>
+        </div>
+    </div>
 
-<a asp-controller="AdminCursos"
-   asp-action="Index"
-   class="btn btn-primary">
-    Administrar cursos
-</a>
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6">Cursos publicados</h2>
+                <p class="display-6 text-success mb-0">
+                    @Model.CursosPublicados
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6">Cursos no publicados</h2>
+                <p class="display-6 mb-0">
+                    @Model.CursosNoPublicados
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6">Total de inscripciones</h2>
+                <p class="display-6 text-primary mb-0">
+                    @Model.TotalInscripciones
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

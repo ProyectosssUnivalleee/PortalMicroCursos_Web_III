@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.Curso>
+
+@{
+    ViewData["Title"] = ViewBag.Titulo;
+}
+
+<h1>@ViewBag.Titulo</h1>
+
+<form asp-controller="Admin"
+      asp-action="SeleccionarCurso"
+      method="get"
+      class="mb-4">
+
+    <input type="hidden" name="tipo" value="@ViewBag.Tipo" />
+
+    <label for="buscar" class="form-label">
+        Nombre del curso
+    </label>
+
+    <div class="input-group">
+        <input type="search"
+               id="buscar"
+               name="buscar"
+               value="@ViewBag.Buscar"
+               class="form-control"
+               placeholder="Escribe el nombre del curso" />
+
+        <button type="submit" class="btn btn-primary">
+            Buscar
+        </button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p>No se encontraron cursos.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var curso in Model)
+            {
+                <tr>
+                    <td>@curso.Titulo</td>
+                    <td>
+                        @(curso.Publicado ? "Publicado" : "No publicado")
+                    </td>
+                    <td>
+                        <a asp-controller="@ViewBag.Destino"
+                           asp-action="Index"
+                           asp-route-cursoId="@curso.Id"
+                           class="btn btn-outline-primary btn-sm">
+                            Ver @(ViewBag.Tipo == "lecciones"
+                                                            ? "lecciones" : "inscritos")
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

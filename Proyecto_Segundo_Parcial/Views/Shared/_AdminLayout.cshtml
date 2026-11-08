@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row g-4">
+    <aside class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <strong>Administración</strong>
+            </div>
+
+            <nav class="list-group list-group-flush">
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="list-group-item list-group-item-action">
+                    Resumen
+                </a>
+
+                <a asp-controller="AdminCursos"
+                   asp-action="Index"
+                   class="list-group-item list-group-item-action">
+                    Cursos
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="SeleccionarCurso"
+                   asp-route-tipo="lecciones"
+                   class="list-group-item list-group-item-action">
+                    Lecciones
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="SeleccionarCurso"
+                   asp-route-tipo="inscritos"
+                   class="list-group-item list-group-item-action">
+                    Inscritos
+                </a>
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="list-group-item list-group-item-action">
+                    Volver al catálogo
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="col-md-9">
+        @RenderBody()
+    </main>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
