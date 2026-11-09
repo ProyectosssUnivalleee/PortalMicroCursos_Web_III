@@ -44,6 +44,20 @@ namespace Proyecto_Segundo_Parcial.Controllers
                     })
                     .ToList()
             };
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var completadas = _context.LeccionesCompletadas
+                .Where(lc => lc.UsuarioId == usuarioId &&
+                             lc.Leccion.CursoId == leccion.CursoId)
+                .Select(lc => lc.LeccionId)
+                .ToList();
+
+            foreach (var item in modelo.Indice)
+            {
+                item.Completada = completadas.Contains(item.Id);
+            }
+
+            modelo.Completada = completadas.Contains(leccion.Id);
             int indice = modelo.Indice.FindIndex(l => l.Id == leccion.Id);
 
             modelo.Posicion = indice + 1;
@@ -59,6 +73,46 @@ namespace Proyecto_Segundo_Parcial.Controllers
             }
 
             return View(modelo);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Suscriptor")]
+        public IActionResult Completar(int id)
+        {
+            var leccion = CargarLeccionConAcceso(id, out var rechazo);
+
+            if (leccion == null)
+            {
+                return rechazo!;
+            }
+
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            bool yaCompletada = _context.LeccionesCompletadas.Any(lc =>
+                lc.UsuarioId == usuarioId && lc.LeccionId == id);
+
+            if (!yaCompletada)
+            {
+                _context.LeccionesCompletadas.Add(new LeccionCompletada
+                {
+                    UsuarioId = usuarioId!,
+                    LeccionId = id,
+                    FechaCompletada = DateTime.UtcNow
+                });
+
+                try
+                {
+                    _context.SaveChanges();
+                }
+                catch (DbUpdateException)
+                {
+                }
+            }
+
+            TempData["Mensaje"] = "Lección marcada como completada.";
+
+            return RedirectToAction("Ver", new { id = id });
         }
         private Leccion? CargarLeccionConAcceso(
             int id, out IActionResult? rechazo)

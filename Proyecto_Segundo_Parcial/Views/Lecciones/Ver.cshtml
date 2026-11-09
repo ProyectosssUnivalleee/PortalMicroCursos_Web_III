@@ -10,7 +10,10 @@
    class="detalle-volver">
     &larr; @Model.CursoTitulo
 </a>
-
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Mensaje"]</div>
+}
 <div class="leccion-contenedor">
     <aside class="leccion-indice">
         <h2>Lecciones</h2>
@@ -18,8 +21,12 @@
         <ol>
             @foreach (var item in Model.Indice)
             {
-                <li class="@(item.Id == Model.Id ? "activa" : "")">
+                                <li class="@(item.Id == Model.Id ? "activa" : "") @(item.Completada ? "completada" : "")">
                     <a asp-action="Ver" asp-route-id="@item.Id">@item.Titulo</a>
+                    @if (item.Completada)
+                    {
+                        <span class="leccion-check" title="Completada">✓</span>
+                    }
                 </li>
             }
         </ol>
@@ -33,7 +40,24 @@
 
         @* Razor codifica el texto, así que el contenido no puede ejecutar HTML. *@
         <div class="leccion-texto">@Model.Contenido</div>
-        
+                @if (User.IsInRole("Suscriptor"))
+        {
+            if (Model.Completada)
+            {
+                <p class="leccion-completada">✓ Ya completaste esta lección</p>
+            }
+            else
+            {
+                <form asp-action="Completar"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="mt-4">
+                    <button type="submit" class="btn btn-outline-secondary">
+                        Marcar como completada
+                    </button>
+                </form>
+            }
+        }
         <nav class="leccion-navegacion" aria-label="Navegación entre lecciones">
             @if (Model.AnteriorId != null)
             {

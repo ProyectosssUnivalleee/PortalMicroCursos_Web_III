@@ -709,3 +709,19 @@ body.portal-body {
     padding-top: 22px;
     border-top: 1px solid var(--p-perla);
 }
+
+.leccion-check {
+    color: var(--p-guindo);
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+.leccion-completada {
+    display: inline-block;
+    margin: 24px 0 0;
+    padding: 10px 14px;
+    background: #800d3b0d;
+    border-radius: 10px;
+    color: var(--p-guindo);
+    font-weight: 600;
+}
