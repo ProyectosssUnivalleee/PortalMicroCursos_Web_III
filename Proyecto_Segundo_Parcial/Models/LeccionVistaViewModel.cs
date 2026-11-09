@@ -17,5 +17,13 @@ namespace Proyecto_Segundo_Parcial.Models
         public string Contenido { get; set; } = string.Empty;
         public List<LeccionIndiceViewModel> Indice { get; set; }
             = new List<LeccionIndiceViewModel>();
+
+        public int Posicion { get; set; }
+
+        public int Total => Indice.Count;
+
+        public int? AnteriorId { get; set; }
+
+        public int? SiguienteId { get; set; }
     }
 }

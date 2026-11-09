@@ -692,3 +692,20 @@ body.portal-body {
         grid-template-columns: 1fr;
     }
 }
+
+.leccion-posicion {
+    color: var(--p-guindo);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.leccion-navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--p-perla);
+}

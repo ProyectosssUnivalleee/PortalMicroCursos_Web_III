@@ -26,9 +26,45 @@
     </aside>
 
     <article class="leccion-cuerpo">
+            <span class="leccion-posicion">
+            Lección @Model.Posicion de @Model.Total
+        </span>
         <h1>@Model.Titulo</h1>
 
         @* Razor codifica el texto, así que el contenido no puede ejecutar HTML. *@
         <div class="leccion-texto">@Model.Contenido</div>
+        
+        <nav class="leccion-navegacion" aria-label="Navegación entre lecciones">
+            @if (Model.AnteriorId != null)
+            {
+                <a asp-action="Ver"
+                   asp-route-id="@Model.AnteriorId"
+                   class="btn btn-outline-secondary">
+                    &larr; Anterior
+                </a>
+            }
+            else
+            {
+                <span></span>
+            }
+
+            @if (Model.SiguienteId != null)
+            {
+                <a asp-action="Ver"
+                   asp-route-id="@Model.SiguienteId"
+                   class="btn portal-btn">
+                    Siguiente &rarr;
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Cursos"
+                   asp-action="Detalle"
+                   asp-route-id="@Model.CursoId"
+                   class="btn portal-btn">
+                    Volver al curso
+                </a>
+            }
+        </nav>
     </article>
 </div>

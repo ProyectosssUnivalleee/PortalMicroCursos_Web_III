@@ -44,6 +44,19 @@ namespace Proyecto_Segundo_Parcial.Controllers
                     })
                     .ToList()
             };
+            int indice = modelo.Indice.FindIndex(l => l.Id == leccion.Id);
+
+            modelo.Posicion = indice + 1;
+
+            if (indice > 0)
+            {
+                modelo.AnteriorId = modelo.Indice[indice - 1].Id;
+            }
+
+            if (indice < modelo.Indice.Count - 1)
+            {
+                modelo.SiguienteId = modelo.Indice[indice + 1].Id;
+            }
 
             return View(modelo);
         }
@@ -66,7 +79,6 @@ namespace Proyecto_Segundo_Parcial.Controllers
             {
                 return leccion;
             }
-
             var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             bool inscrito = _context.Inscripciones.Any(i =>
@@ -81,7 +93,8 @@ namespace Proyecto_Segundo_Parcial.Controllers
                     new { id = leccion.CursoId });
 
                 return null;
-            }return leccion;
+            }
+            return leccion;
         }
     }
 }
