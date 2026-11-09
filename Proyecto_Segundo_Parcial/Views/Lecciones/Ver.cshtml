@@ -1,0 +1,34 @@
+﻿@model Proyecto_Segundo_Parcial.Models.LeccionVistaViewModel
+
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<a asp-controller="Cursos"
+   asp-action="Detalle"
+   asp-route-id="@Model.CursoId"
+   class="detalle-volver">
+    &larr; @Model.CursoTitulo
+</a>
+
+<div class="leccion-contenedor">
+    <aside class="leccion-indice">
+        <h2>Lecciones</h2>
+
+        <ol>
+            @foreach (var item in Model.Indice)
+            {
+                <li class="@(item.Id == Model.Id ? "activa" : "")">
+                    <a asp-action="Ver" asp-route-id="@item.Id">@item.Titulo</a>
+                </li>
+            }
+        </ol>
+    </aside>
+
+    <article class="leccion-cuerpo">
+        <h1>@Model.Titulo</h1>
+
+        @* Razor codifica el texto, así que el contenido no puede ejecutar HTML. *@
+        <div class="leccion-texto">@Model.Contenido</div>
+    </article>
+</div>

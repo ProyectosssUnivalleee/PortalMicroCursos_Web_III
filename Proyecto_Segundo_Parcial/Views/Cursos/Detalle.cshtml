@@ -13,6 +13,11 @@
     <div class="alert alert-success" role="status">@TempData["Mensaje"]</div>
 }
 
+@if (TempData["Aviso"] != null)
+{
+    <div class="alert alert-warning" role="alert">@TempData["Aviso"]</div>
+}
+
 <div class="detalle-curso">
     <div class="detalle-principal">
         <span class="curso-tarjeta-nivel">@Model.Nivel</span>
@@ -82,11 +87,22 @@
         }
         else if (Model.Inscrito)
         {
-            <p class="detalle-inscrito">✓ Ya estás inscrito en este curso</p>
+            <p class="detalle-inscrito"> Ya estás inscrito en este curso</p>
             
+            @if (Model.PrimeraLeccionId != null)
+            {
+                <a class="btn portal-btn w-100 mt-3"
+                   asp-controller="Lecciones"
+                   asp-action="Ver"
+                   asp-route-id="@Model.PrimeraLeccionId">
+                    Comenzar curso
+                </a>
+            }
+
             <a class="btn btn-outline-secondary w-100 mt-2"
                asp-controller="MisCursos"
                asp-action="Index">
+
                 Ir a Mis cursos
             </a>
         }

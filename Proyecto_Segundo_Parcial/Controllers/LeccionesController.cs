@@ -1,0 +1,87 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Proyecto_Segundo_Parcial.Data;
+using Proyecto_Segundo_Parcial.Models;
+using System.Security.Claims;
+
+namespace Proyecto_Segundo_Parcial.Controllers
+{
+    [Authorize(Roles = "Suscriptor,Administrador")]
+    public class LeccionesController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public LeccionesController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Ver(int id)
+        {
+            var leccion = CargarLeccionConAcceso(id, out var rechazo);
+
+            if (leccion == null)
+            {
+                return rechazo!;
+            }
+
+            var modelo = new LeccionVistaViewModel
+            {
+                Id = leccion.Id,
+                CursoId = leccion.CursoId,
+                CursoTitulo = leccion.Curso.Titulo,
+                Titulo = leccion.Titulo,
+                Contenido = leccion.Contenido,
+                Indice = _context.Lecciones
+                    .Where(l => l.CursoId == leccion.CursoId)
+                    .OrderBy(l => l.Orden)
+                    .ThenBy(l => l.Id)
+                    .Select(l => new LeccionIndiceViewModel
+                    {
+                        Id = l.Id,
+                        Titulo = l.Titulo
+                    })
+                    .ToList()
+            };
+
+            return View(modelo);
+        }
+        private Leccion? CargarLeccionConAcceso(
+            int id, out IActionResult? rechazo)
+        {
+            rechazo = null;
+
+            var leccion = _context.Lecciones
+                .Include(l => l.Curso)
+                .FirstOrDefault(l => l.Id == id);
+
+            bool esAdmin = User.IsInRole("Administrador");
+            if (leccion == null || (!leccion.Curso.Publicado && !esAdmin))
+            {
+                rechazo = NotFound();
+                return null;
+            }
+            if (esAdmin)
+            {
+                return leccion;
+            }
+
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            bool inscrito = _context.Inscripciones.Any(i =>
+                i.UsuarioId == usuarioId && i.CursoId == leccion.CursoId);
+
+            if (!inscrito)
+            {
+                TempData["Aviso"] =
+                    "Debes inscribirte en el curso para ver sus lecciones.";
+
+                rechazo = RedirectToAction("Detalle", "Cursos",
+                    new { id = leccion.CursoId });
+
+                return null;
+            }return leccion;
+        }
+    }
+}

@@ -615,3 +615,80 @@ body.portal-body {
     font-size: 13px;
     margin: 10px 0 14px;
 }
+
+/* Lecciones */
+.leccion-contenedor {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.leccion-indice {
+    background: #fff;
+    border: 1px solid var(--p-perla);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.leccion-indice h2 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--p-acero);
+    margin-bottom: 12px;
+}
+
+.leccion-indice ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.leccion-indice li {
+    padding: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.leccion-indice a {
+    color: var(--p-grafito);
+    text-decoration: none;
+}
+
+.leccion-indice a:hover {
+    color: var(--p-guindo);
+}
+
+.leccion-indice li.activa a {
+    color: var(--p-guindo);
+    font-weight: 700;
+}
+
+.leccion-cuerpo {
+    background: #fff;
+    border: 1px solid var(--p-perla);
+    border-top: 5px solid var(--p-guindo);
+    border-radius: 18px;
+    padding: clamp(22px, 4vw, 40px);
+    min-width: 0;
+}
+
+.leccion-cuerpo h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -.6px;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.leccion-texto {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    .leccion-contenedor {
+        grid-template-columns: 1fr;
+    }
+}

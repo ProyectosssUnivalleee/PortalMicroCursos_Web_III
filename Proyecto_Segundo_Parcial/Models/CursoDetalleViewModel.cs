@@ -22,6 +22,7 @@ namespace Proyecto_Segundo_Parcial.Models
         public List<LeccionIndiceViewModel> Lecciones { get; set; }
             = new List<LeccionIndiceViewModel>();
 
+        public int? PrimeraLeccionId => Lecciones.FirstOrDefault()?.Id;
         public string DuracionTexto
         {
             get
