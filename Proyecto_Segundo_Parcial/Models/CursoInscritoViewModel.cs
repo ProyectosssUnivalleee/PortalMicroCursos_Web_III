@@ -18,6 +18,18 @@ namespace Proyecto_Segundo_Parcial.Models
 
         public DateTime FechaInscripcion { get; set; }
 
+        public int LeccionesCompletadas { get; set; }
+
+        public int? ProximaLeccionId { get; set; }
+
+        public int Porcentaje =>
+            TotalLecciones == 0
+                ? 0
+                : (int)Math.Round(100.0 * LeccionesCompletadas / TotalLecciones);
+
+        public bool Terminado =>
+            TotalLecciones > 0 && LeccionesCompletadas >= TotalLecciones;
+
         public string DuracionTexto
         {
             get

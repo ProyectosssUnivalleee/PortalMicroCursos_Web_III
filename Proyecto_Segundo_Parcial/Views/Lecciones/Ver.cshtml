@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = Model.Titulo;
+
+    int hechas = Model.Indice.Count(l => l.Completada);
+    int porcentaje = Model.Total == 0
+        ? 0
+        : (int)Math.Round(100.0 * hechas / Model.Total);
 }
 
 <a asp-controller="Cursos"
@@ -17,7 +22,14 @@
 <div class="leccion-contenedor">
     <aside class="leccion-indice">
         <h2>Lecciones</h2>
-
+        
+        @if (User.IsInRole("Suscriptor"))
+        {
+            <div class="progreso">
+                <div class="progreso-barra" style="width: @(porcentaje)%"></div>
+            </div>
+            <p class="progreso-texto">@hechas de @Model.Total completadas · <strong>@porcentaje%</strong></p>
+        }
         <ol>
             @foreach (var item in Model.Indice)
             {

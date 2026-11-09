@@ -725,3 +725,33 @@ body.portal-body {
     color: var(--p-guindo);
     font-weight: 600;
 }
+
+/* Progreso */
+.progreso {
+    height: 10px;
+    background: var(--p-perla);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.progreso-barra {
+    height: 100%;
+    background: var(--p-guindo);
+    border-radius: 10px;
+    transition: width .3s;
+}
+
+.progreso-texto {
+    flex: 0;
+    color: #626d77;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.progreso-listo {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--p-guindo);
+    font-weight: 700;
+}

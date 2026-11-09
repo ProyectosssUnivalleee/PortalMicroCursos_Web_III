@@ -36,17 +36,46 @@ else
                     <span>@curso.TotalLecciones lecciones</span>
                     <span>@curso.DuracionTexto</span>
                 </div>
-
+                                <div class="progreso" title="@curso.Porcentaje% completado">
+                    <div class="progreso-barra"
+                         role="progressbar"
+                         aria-valuenow="@curso.Porcentaje"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         style="width: @(curso.Porcentaje)%"></div>
+                </div>
+                <p class="progreso-texto">
+                    @curso.LeccionesCompletadas de @curso.TotalLecciones lecciones completadas
+                    · <strong>@curso.Porcentaje%</strong>
+                    @if (curso.Terminado)
+                    {
+                        <span class="progreso-listo">¡Curso terminado!</span>
+                    }
+                </p>
                 <p class="curso-tarjeta-fecha">
                     Inscrito el @curso.FechaInscripcion.ToLocalTime().ToString("dd/MM/yyyy")
                 </p>
 
-                <a asp-controller="Cursos"
-                   asp-action="Detalle"
-                   asp-route-id="@curso.CursoId"
-                   class="btn portal-btn">
-                    Ver curso
-                </a>
+                                @if (curso.ProximaLeccionId != null)
+                {
+                    <a asp-controller="Lecciones"
+                       asp-action="Ver"
+                       asp-route-id="@curso.ProximaLeccionId"
+                       class="btn portal-btn">
+                        @(curso.Terminado ? "Repasar curso"
+                            : curso.LeccionesCompletadas == 0 ? "Empezar"
+                            : "Continuar")
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Cursos"
+                       asp-action="Detalle"
+                       asp-route-id="@curso.CursoId"
+                       class="btn btn-outline-secondary">
+                        Ver curso
+                    </a>
+                }
             </article>
         }
     </div>

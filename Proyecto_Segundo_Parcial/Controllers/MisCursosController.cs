@@ -31,6 +31,35 @@ namespace Proyecto_Segundo_Parcial.Controllers
                     FechaInscripcion = i.FechaInscripcion
                 })
                 .ToList();
+            var cursoIds = cursos.Select(c => c.CursoId).ToList();
+
+            var lecciones = _context.Lecciones
+                .Where(l => cursoIds.Contains(l.CursoId))
+                .OrderBy(l => l.Orden)
+                .ThenBy(l => l.Id)
+                .Select(l => new { l.Id, l.CursoId })
+                .ToList();
+
+            var completadas = _context.LeccionesCompletadas
+                .Where(lc => lc.UsuarioId == usuarioId &&
+                             cursoIds.Contains(lc.Leccion.CursoId))
+                .Select(lc => lc.LeccionId)
+                .ToHashSet();
+
+            foreach (var curso in cursos)
+            {
+                var delCurso = lecciones
+                    .Where(l => l.CursoId == curso.CursoId)
+                    .ToList();
+
+                curso.LeccionesCompletadas =
+                    delCurso.Count(l => completadas.Contains(l.Id));
+                var proxima =
+                    delCurso.FirstOrDefault(l => !completadas.Contains(l.Id))
+                    ?? delCurso.FirstOrDefault();
+
+                curso.ProximaLeccionId = proxima?.Id;
+            }
             return View(cursos);
         }
     }
