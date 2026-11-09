@@ -49,5 +49,37 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
             return View(cursos);
         }
+        public IActionResult Detalle(int id)
+        {
+            var curso = _context.Cursos
+                .Where(c => c.Id == id && c.Publicado)
+                .Select(c => new CursoDetalleViewModel
+                {
+                    Id = c.Id,
+                    Titulo = c.Titulo,
+                    Descripcion = c.Descripcion,
+                    Nivel = c.Nivel,
+                    DuracionMinutos = c.DuracionMinutos
+                })
+                .FirstOrDefault();
+
+            if (curso == null)
+            {
+                return NotFound();
+            }
+
+            curso.Lecciones = _context.Lecciones
+                .Where(l => l.CursoId == id)
+                .OrderBy(l => l.Orden)
+                .ThenBy(l => l.Id)
+                .Select(l => new LeccionIndiceViewModel
+                {
+                    Id = l.Id,
+                    Titulo = l.Titulo
+                })
+                .ToList();
+
+            return View(curso);
+        }
     }
 }

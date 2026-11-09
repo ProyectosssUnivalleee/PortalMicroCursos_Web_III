@@ -1,0 +1,79 @@
+﻿@model Proyecto_Segundo_Parcial.Models.CursoDetalleViewModel
+
+@{
+    ViewData["Title"] = Model.Titulo;
+
+    var rutaActual = Url.Action("Detalle", "Cursos", new { id = Model.Id });
+}
+
+<a asp-action="Index" class="detalle-volver">&larr; Volver al catálogo</a>
+
+<div class="detalle-curso">
+    <div class="detalle-principal">
+        <span class="curso-tarjeta-nivel">@Model.Nivel</span>
+        <h1>@Model.Titulo</h1>
+
+        <section>
+            <h2>Acerca de este curso</h2>
+            <p class="detalle-descripcion">@Model.Descripcion</p>
+        </section>
+
+        <section>
+            <h2>Contenido del curso</h2>
+
+            @if (!Model.Lecciones.Any())
+            {
+                <p class="text-muted">
+                    Este curso todavía no tiene lecciones publicadas.
+                </p>
+            }
+            else
+            {
+                <ol class="detalle-lecciones">
+                    @foreach (var leccion in Model.Lecciones)
+                    {
+                        <li>@leccion.Titulo</li>
+                    }
+                </ol>
+            }
+        </section>
+    </div>
+
+    <aside class="detalle-lateral">
+        <div class="detalle-dato">
+            <span>Duración estimada</span>
+            <strong>@Model.DuracionTexto</strong>
+        </div>
+
+        <div class="detalle-dato">
+            <span>Lecciones</span>
+            <strong>@Model.Lecciones.Count</strong>
+        </div>
+
+        <div class="detalle-dato">
+            <span>Precio</span>
+            <strong>Gratis</strong>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <p class="detalle-aviso">
+                Crea una cuenta o inicia sesión para inscribirte.
+            </p>
+
+            <a class="btn portal-btn w-100 mb-2"
+               asp-area="Identity"
+               asp-page="/Account/Register"
+               asp-route-returnUrl="@rutaActual">
+                Crear cuenta
+            </a>
+
+            <a class="btn btn-outline-secondary w-100"
+               asp-area="Identity"
+               asp-page="/Account/Login"
+               asp-route-returnUrl="@rutaActual">
+                Iniciar sesión
+            </a>
+        }
+    </aside>
+</div>

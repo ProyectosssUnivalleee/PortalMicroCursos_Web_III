@@ -50,7 +50,9 @@ else
         {
             <article class="curso-tarjeta">
                 <span class="curso-tarjeta-nivel">@curso.Nivel</span>
-                <h2>@curso.Titulo</h2>
+                <h2>
+                    <a asp-action="Detalle" asp-route-id="@curso.Id">@curso.Titulo</a>
+                </h2>
                 <p>@curso.Resumen</p>
 
                 <div class="curso-tarjeta-datos">
@@ -58,6 +60,11 @@ else
                     <span>@curso.DuracionTexto</span>
                 </div>
 
+                <a asp-action="Detalle"
+                   asp-route-id="@curso.Id"
+                   class="btn portal-btn-claro w-100 mt-3">
+                    Ver detalles
+                </a>
             </article>
         }
     </div>
