@@ -59,7 +59,7 @@ namespace Proyecto_Segundo_Parcial.Controllers
                 return RedirectToAction("Detalle", "Cursos", new { id = cursoId });
             }
             TempData["Mensaje"] = "¡Te inscribiste correctamente!";
-            return RedirectToAction("Detalle", "Cursos", new { id = cursoId });
+            return RedirectToAction("Index", "MisCursos");
         }
     }
 }

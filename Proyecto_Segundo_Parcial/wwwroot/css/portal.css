@@ -609,3 +609,9 @@ body.portal-body {
     font-weight: 600;
     text-align: center;
 }
+
+.curso-tarjeta-fecha {
+    flex: 0;
+    font-size: 13px;
+    margin: 10px 0 14px;
+}

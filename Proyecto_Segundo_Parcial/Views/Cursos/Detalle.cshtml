@@ -83,6 +83,12 @@
         else if (Model.Inscrito)
         {
             <p class="detalle-inscrito">✓ Ya estás inscrito en este curso</p>
+            
+            <a class="btn btn-outline-secondary w-100 mt-2"
+               asp-controller="MisCursos"
+               asp-action="Index">
+                Ir a Mis cursos
+            </a>
         }
         else if (User.IsInRole("Suscriptor"))
         {

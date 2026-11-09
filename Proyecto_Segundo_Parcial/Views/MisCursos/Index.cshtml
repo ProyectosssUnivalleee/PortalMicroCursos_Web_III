@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Proyecto_Segundo_Parcial.Models.CursoInscritoViewModel>
+
+@{
+    ViewData["Title"] = "Mis cursos";
+}
+
+<div class="catalogo-cabecera">
+    <h1>Mis cursos</h1>
+    <p>Los cursos en los que estás inscrito.</p>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Mensaje"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="catalogo-vacio mt-4">
+        <p>Todavía no te has inscrito en ningún curso.</p>
+        <a asp-controller="Cursos" asp-action="Index" class="btn portal-btn">
+            Explorar el catálogo
+        </a>
+    </div>
+}
+else
+{
+    <div class="catalogo-grilla mt-4">
+        @foreach (var curso in Model)
+        {
+            <article class="curso-tarjeta">
+                <span class="curso-tarjeta-nivel">@curso.Nivel</span>
+                <h2>@curso.Titulo</h2>
+
+                <div class="curso-tarjeta-datos">
+                    <span>@curso.TotalLecciones lecciones</span>
+                    <span>@curso.DuracionTexto</span>
+                </div>
+
+                <p class="curso-tarjeta-fecha">
+                    Inscrito el @curso.FechaInscripcion.ToLocalTime().ToString("dd/MM/yyyy")
+                </p>
+
+                <a asp-controller="Cursos"
+                   asp-action="Detalle"
+                   asp-route-id="@curso.CursoId"
+                   class="btn portal-btn">
+                    Ver curso
+                </a>
+            </article>
+        }
+    </div>
+}
