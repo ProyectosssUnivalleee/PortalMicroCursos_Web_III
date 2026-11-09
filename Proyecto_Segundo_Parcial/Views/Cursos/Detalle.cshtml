@@ -8,6 +8,11 @@
 
 <a asp-action="Index" class="detalle-volver">&larr; Volver al catálogo</a>
 
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Mensaje"]</div>
+}
+
 <div class="detalle-curso">
     <div class="detalle-principal">
         <span class="curso-tarjeta-nivel">@Model.Nivel</span>
@@ -72,8 +77,24 @@
                asp-area="Identity"
                asp-page="/Account/Login"
                asp-route-returnUrl="@rutaActual">
-                Iniciar sesión
+                               Iniciar sesión
             </a>
+        }
+        else if (Model.Inscrito)
+        {
+            <p class="detalle-inscrito">✓ Ya estás inscrito en este curso</p>
+        }
+        else if (User.IsInRole("Suscriptor"))
+        {
+            <form asp-controller="Inscripciones"
+                  asp-action="Inscribirse"
+                  method="post"
+                  class="mt-3">
+                <input type="hidden" name="cursoId" value="@Model.Id" />
+                <button type="submit" class="btn portal-btn w-100">
+                    Inscribirme gratis
+                </button>
+            </form>
         }
     </aside>
 </div>

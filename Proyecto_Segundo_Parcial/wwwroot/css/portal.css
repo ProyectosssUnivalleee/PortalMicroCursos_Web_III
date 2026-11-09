@@ -599,3 +599,13 @@ body.portal-body {
         margin-top: 10px;
     }
 }
+
+.detalle-inscrito {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    background: #800d3b0d;
+    border-radius: 10px;
+    color: var(--p-guindo);
+    font-weight: 600;
+    text-align: center;
+}

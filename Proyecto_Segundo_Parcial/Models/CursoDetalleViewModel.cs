@@ -16,6 +16,9 @@ namespace Proyecto_Segundo_Parcial.Models
 
         public int DuracionMinutos { get; set; }
 
+
+        public bool Inscrito { get; set; }
+
         public List<LeccionIndiceViewModel> Lecciones { get; set; }
             = new List<LeccionIndiceViewModel>();
 

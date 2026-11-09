@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Proyecto_Segundo_Parcial.Data;
 using Proyecto_Segundo_Parcial.Models;
+using System.Security.Claims;
 
 namespace Proyecto_Segundo_Parcial.Controllers
 {
-    // Catálogo público: no requiere iniciar sesión.
     public class CursosController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -16,7 +16,6 @@ namespace Proyecto_Segundo_Parcial.Controllers
 
         public IActionResult Index(string? buscar, string? nivel)
         {
-            // Solo se muestran los cursos publicads
             var consulta = _context.Cursos
                 .Where(c => c.Publicado);
 
@@ -66,6 +65,14 @@ namespace Proyecto_Segundo_Parcial.Controllers
             if (curso == null)
             {
                 return NotFound();
+            }
+
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!string.IsNullOrEmpty(usuarioId))
+            {
+                curso.Inscrito = _context.Inscripciones
+                    .Any(i => i.UsuarioId == usuarioId && i.CursoId == id);
             }
 
             curso.Lecciones = _context.Lecciones
